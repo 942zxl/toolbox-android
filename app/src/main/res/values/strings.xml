@@ -1,3 +1,91 @@
 <resources>
-    <string name="app_name">Toolbox</string>
+    <string name="app_name">工具箱</string>
+    <string name="back">返回</string>
+
+    <!-- Home & settings -->
+    <string name="home_search_hint">搜索工具</string>
+    <string name="home_open_settings">设置</string>
+    <string name="home_empty">没有找到匹配的工具</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_theme_title">主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+
+    <!-- Tools registry -->
+    <string name="tool_converter_title">单位换算</string>
+    <string name="tool_converter_desc">长度、重量、温度、面积、体积、数据存储</string>
+    <string name="tool_calculator_title">计算器</string>
+    <string name="tool_calculator_desc">四则运算表达式计算</string>
+    <string name="tool_qrcode_title">二维码</string>
+    <string name="tool_qrcode_desc">生成和扫描二维码</string>
+
+    <!-- Unit converter -->
+    <string name="converter_cat_length">长度</string>
+    <string name="converter_cat_weight">重量</string>
+    <string name="converter_cat_temperature">温度</string>
+    <string name="converter_cat_area">面积</string>
+    <string name="converter_cat_volume">体积</string>
+    <string name="converter_cat_data">数据存储</string>
+    <string name="converter_from">从</string>
+    <string name="converter_to">到</string>
+    <string name="converter_swap">交换单位</string>
+    <string name="converter_result">结果</string>
+    <string name="converter_invalid">请输入有效数字</string>
+    <string name="unit_mm">毫米</string>
+    <string name="unit_cm">厘米</string>
+    <string name="unit_m">米</string>
+    <string name="unit_km">千米</string>
+    <string name="unit_inch">英寸</string>
+    <string name="unit_foot">英尺</string>
+    <string name="unit_yard">码</string>
+    <string name="unit_mile">英里</string>
+    <string name="unit_mg">毫克</string>
+    <string name="unit_g">克</string>
+    <string name="unit_kg">千克</string>
+    <string name="unit_ton">吨</string>
+    <string name="unit_oz">盎司</string>
+    <string name="unit_lb">磅</string>
+    <string name="unit_celsius">摄氏度</string>
+    <string name="unit_fahrenheit">华氏度</string>
+    <string name="unit_kelvin">开尔文</string>
+    <string name="unit_sq_cm">平方厘米</string>
+    <string name="unit_sq_m">平方米</string>
+    <string name="unit_sq_km">平方千米</string>
+    <string name="unit_hectare">公顷</string>
+    <string name="unit_acre">英亩</string>
+    <string name="unit_sq_ft">平方英尺</string>
+    <string name="unit_ml">毫升</string>
+    <string name="unit_l">升</string>
+    <string name="unit_cubic_m">立方米</string>
+    <string name="unit_gallon">加仑（美）</string>
+    <string name="unit_byte">字节</string>
+    <string name="unit_kb">KB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+    <string name="unit_tb">TB</string>
+
+    <!-- Calculator -->
+    <string name="calculator_clear">清除</string>
+    <string name="calculator_backspace">退格</string>
+    <string name="calculator_error_invalid">表达式有误</string>
+    <string name="calculator_error_divzero">不能除以 0</string>
+
+    <!-- QR code -->
+    <string name="qrcode_mode_generate">生成</string>
+    <string name="qrcode_mode_scan">扫描</string>
+    <string name="qrcode_input_hint">输入文本或链接</string>
+    <string name="qrcode_generate">生成二维码</string>
+    <string name="qrcode_too_long">内容太长，无法生成二维码</string>
+    <string name="qrcode_image_desc">生成的二维码</string>
+    <string name="qrcode_scanning_hint">将二维码放入取景框内</string>
+    <string name="qrcode_permission_needed">需要相机权限才能扫描二维码</string>
+    <string name="qrcode_permission_denied">未授予相机权限，无法扫描二维码</string>
+    <string name="qrcode_grant_permission">允许使用相机</string>
+    <string name="qrcode_result_title">扫描结果</string>
+    <string name="qrcode_copy">复制</string>
+    <string name="qrcode_copied">已复制</string>
+    <string name="qrcode_open_link">打开链接</string>
+    <string name="qrcode_cannot_open">无法打开链接</string>
+    <string name="qrcode_scan_again">重新扫描</string>
 </resources>

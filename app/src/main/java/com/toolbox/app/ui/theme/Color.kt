@@ -1,4 +1,4 @@
-package com.example.toolbox.ui.theme
+package com.toolbox.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

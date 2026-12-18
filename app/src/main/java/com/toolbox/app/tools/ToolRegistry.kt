@@ -1,0 +1,36 @@
+package com.toolbox.app.tools
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.SwapHoriz
+import com.toolbox.app.R
+import com.toolbox.app.tools.calculator.CalculatorRoute
+import com.toolbox.app.tools.converter.ConverterRoute
+import com.toolbox.app.tools.qrcode.QrCodeRoute
+
+object ToolRegistry {
+    val tools: List<ToolDescriptor> = listOf(
+        ToolDescriptor(
+            id = "converter",
+            titleRes = R.string.tool_converter_title,
+            descriptionRes = R.string.tool_converter_desc,
+            icon = Icons.Outlined.SwapHoriz,
+            route = ConverterRoute,
+        ),
+        ToolDescriptor(
+            id = "calculator",
+            titleRes = R.string.tool_calculator_title,
+            descriptionRes = R.string.tool_calculator_desc,
+            icon = Icons.Outlined.Calculate,
+            route = CalculatorRoute,
+        ),
+        ToolDescriptor(
+            id = "qrcode",
+            titleRes = R.string.tool_qrcode_title,
+            descriptionRes = R.string.tool_qrcode_desc,
+            icon = Icons.Outlined.QrCode2,
+            route = QrCodeRoute,
+        ),
+    )
+}

@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">Toolbox</string>
+    <string name="back">Back</string>
+
+    <!-- Home & settings -->
+    <string name="home_search_hint">Search tools</string>
+    <string name="home_open_settings">Settings</string>
+    <string name="home_empty">No matching tools</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+
+    <!-- Tools registry -->
+    <string name="tool_converter_title">Unit converter</string>
+    <string name="tool_converter_desc">Length, weight, temperature, area, volume, data storage</string>
+    <string name="tool_calculator_title">Calculator</string>
+    <string name="tool_calculator_desc">Arithmetic expression calculator</string>
+    <string name="tool_qrcode_title">QR code</string>
+    <string name="tool_qrcode_desc">Generate and scan QR codes</string>
+
+    <!-- Unit converter -->
+    <string name="converter_cat_length">Length</string>
+    <string name="converter_cat_weight">Weight</string>
+    <string name="converter_cat_temperature">Temperature</string>
+    <string name="converter_cat_area">Area</string>
+    <string name="converter_cat_volume">Volume</string>
+    <string name="converter_cat_data">Data storage</string>
+    <string name="converter_from">From</string>
+    <string name="converter_to">To</string>
+    <string name="converter_swap">Swap units</string>
+    <string name="converter_result">Result</string>
+    <string name="converter_invalid">Enter a valid number</string>
+    <string name="unit_mm">Millimeter</string>
+    <string name="unit_cm">Centimeter</string>
+    <string name="unit_m">Meter</string>
+    <string name="unit_km">Kilometer</string>
+    <string name="unit_inch">Inch</string>
+    <string name="unit_foot">Foot</string>
+    <string name="unit_yard">Yard</string>
+    <string name="unit_mile">Mile</string>
+    <string name="unit_mg">Milligram</string>
+    <string name="unit_g">Gram</string>
+    <string name="unit_kg">Kilogram</string>
+    <string name="unit_ton">Tonne</string>
+    <string name="unit_oz">Ounce</string>
+    <string name="unit_lb">Pound</string>
+    <string name="unit_celsius">Celsius</string>
+    <string name="unit_fahrenheit">Fahrenheit</string>
+    <string name="unit_kelvin">Kelvin</string>
+    <string name="unit_sq_cm">Square centimeter</string>
+    <string name="unit_sq_m">Square meter</string>
+    <string name="unit_sq_km">Square kilometer</string>
+    <string name="unit_hectare">Hectare</string>
+    <string name="unit_acre">Acre</string>
+    <string name="unit_sq_ft">Square foot</string>
+    <string name="unit_ml">Milliliter</string>
+    <string name="unit_l">Liter</string>
+    <string name="unit_cubic_m">Cubic meter</string>
+    <string name="unit_gallon">Gallon (US)</string>
+    <string name="unit_byte">Byte</string>
+    <string name="unit_kb">KB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+    <string name="unit_tb">TB</string>
+
+    <!-- Calculator -->
+    <string name="calculator_clear">Clear</string>
+    <string name="calculator_backspace">Backspace</string>
+    <string name="calculator_error_invalid">Invalid expression</string>
+    <string name="calculator_error_divzero">Cannot divide by 0</string>
+
+    <!-- QR code -->
+    <string name="qrcode_mode_generate">Generate</string>
+    <string name="qrcode_mode_scan">Scan</string>
+    <string name="qrcode_input_hint">Enter text or a link</string>
+    <string name="qrcode_generate">Generate QR code</string>
+    <string name="qrcode_too_long">Content is too long to encode</string>
+    <string name="qrcode_image_desc">Generated QR code</string>
+    <string name="qrcode_scanning_hint">Place a QR code inside the frame</string>
+    <string name="qrcode_permission_needed">Camera permission is required to scan QR codes</string>
+    <string name="qrcode_permission_denied">Camera permission was denied, scanning is unavailable</string>
+    <string name="qrcode_grant_permission">Allow camera</string>
+    <string name="qrcode_result_title">Scan result</string>
+    <string name="qrcode_copy">Copy</string>
+    <string name="qrcode_copied">Copied</string>
+    <string name="qrcode_open_link">Open link</string>
+    <string name="qrcode_cannot_open">Cannot open link</string>
+    <string name="qrcode_scan_again">Scan again</string>
+</resources>
