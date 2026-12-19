@@ -82,6 +82,7 @@
     <string name="qrcode_permission_needed">需要相机权限才能扫描二维码</string>
     <string name="qrcode_permission_denied">未授予相机权限，无法扫描二维码</string>
     <string name="qrcode_grant_permission">允许使用相机</string>
+    <string name="qrcode_open_settings">去系统设置开启权限</string>
     <string name="qrcode_result_title">扫描结果</string>
     <string name="qrcode_copy">复制</string>
     <string name="qrcode_copied">已复制</string>

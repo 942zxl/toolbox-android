@@ -1,13 +1,16 @@
 package com.toolbox.app.tools.qrcode
 
 import android.Manifest
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +42,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +56,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.toolbox.app.R
@@ -82,19 +90,37 @@ fun QrCodeScreen(
         )
     }
     var permissionRequested by rememberSaveable { mutableStateOf(false) }
+    var permanentlyDenied by rememberSaveable { mutableStateOf(false) }
     var scanResult by remember { mutableStateOf<String?>(null) }
+    val activity = remember(context) { context.findActivity() }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         hasPermission = granted
         permissionRequested = true
+        permanentlyDenied = !granted && activity != null &&
+            !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.CAMERA)
     }
 
     LaunchedEffect(mode, hasPermission) {
         if (mode == QrMode.SCAN && !hasPermission && !permissionRequested) {
             permissionLauncher.launch(Manifest.permission.CAMERA)
         }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                    PackageManager.PERMISSION_GRANTED
+                hasPermission = granted
+                if (granted) permanentlyDenied = false
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     Scaffold(
@@ -147,10 +173,19 @@ fun QrCodeScreen(
                 QrMode.SCAN -> ScanContent(
                     hasPermission = hasPermission,
                     permissionRequested = permissionRequested,
+                    permanentlyDenied = permanentlyDenied,
                     scanResult = scanResult,
                     onRequestPermission = {
                         permissionRequested = true
                         permissionLauncher.launch(Manifest.permission.CAMERA)
+                    },
+                    onOpenSettings = {
+                        context.startActivity(
+                            Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts("package", context.packageName, null),
+                            ),
+                        )
                     },
                     onQrScanned = { scanResult = it },
                     onScanAgain = { scanResult = null },
@@ -207,8 +242,10 @@ private fun GenerateContent(
 private fun ScanContent(
     hasPermission: Boolean,
     permissionRequested: Boolean,
+    permanentlyDenied: Boolean,
     scanResult: String?,
     onRequestPermission: () -> Unit,
+    onOpenSettings: () -> Unit,
     onQrScanned: (String) -> Unit,
     onScanAgain: () -> Unit,
 ) {
@@ -223,8 +260,13 @@ private fun ScanContent(
                 style = MaterialTheme.typography.bodyLarge,
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onRequestPermission) {
-                Text(stringResource(R.string.qrcode_grant_permission))
+            Button(onClick = if (permanentlyDenied) onOpenSettings else onRequestPermission) {
+                Text(
+                    stringResource(
+                        if (permanentlyDenied) R.string.qrcode_open_settings
+                        else R.string.qrcode_grant_permission,
+                    ),
+                )
             }
         }
         scanResult == null -> {
@@ -290,4 +332,10 @@ private fun ScanContent(
             ) { Text(stringResource(R.string.qrcode_scan_again)) }
         }
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

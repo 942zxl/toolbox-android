@@ -82,6 +82,7 @@
     <string name="qrcode_permission_needed">Camera permission is required to scan QR codes</string>
     <string name="qrcode_permission_denied">Camera permission was denied, scanning is unavailable</string>
     <string name="qrcode_grant_permission">Allow camera</string>
+    <string name="qrcode_open_settings">Open permission settings</string>
     <string name="qrcode_result_title">Scan result</string>
     <string name="qrcode_copy">Copy</string>
     <string name="qrcode_copied">Copied</string>
