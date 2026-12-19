@@ -6,6 +6,13 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
+    <!-- The bundled ML Kit barcode model runs on-device; drop network permissions its manifest adds. -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
 
     <application
         android:allowBackup="true"
