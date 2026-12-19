@@ -2,6 +2,7 @@
 
 [![Android CI](https://github.com/942zxl/toolbox-android/actions/workflows/android.yml/badge.svg)](https://github.com/942zxl/toolbox-android/actions/workflows/android.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/942zxl/toolbox-android)](https://github.com/942zxl/toolbox-android/releases/latest)
 
 Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采用「工具注册表」架构：新增一个工具只需要新建一个包，并在注册表和路由里各加一行。
 
@@ -21,9 +22,9 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 
 ## 截图
 
-| 首页 | 二维码生成 | 扫码结果 |
-|---|---|---|
-| ![首页](docs/screenshots/home.png) | ![二维码生成](docs/screenshots/qr-generated.png) | ![扫码结果](docs/screenshots/scan-result.png) |
+| 首页 | 日月 | 二维码生成 | 扫码结果 |
+|---|---|---|---|
+| ![首页](docs/screenshots/home.png) | ![日月](docs/screenshots/astronomy.png) | ![二维码生成](docs/screenshots/qr-generated.png) | ![扫码结果](docs/screenshots/scan-result.png) |
 
 截图来自真机（vivo V2361A，Android 16）。
 
@@ -81,6 +82,10 @@ app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式�
 > 注意：如果项目所在路径包含单引号（如 `C:\Users\x'f\...`），Gradle 9 的测试 worker 会因 classpath 解析失败报 `ClassNotFoundException: ...GradleWorkerMain` 或找不到测试类。规避方法：把 `GRADLE_USER_HOME` 和构建输出目录指到不含单引号的路径（例如用 init 脚本把 `layout.buildDirectory` 设为 `D:/toolbox-build/<project>`），再运行测试；`assembleDebug` 不受影响。
 
 GitHub Actions 会在 `main` 分支的 push 与 Pull Request 上运行 `testDebugUnitTest` 和 `assembleDebug`（见 `.github/workflows/android.yml`）。
+
+## 参与贡献
+
+欢迎提交 Issue 和 Pull Request：功能建议与 Bug 反馈请使用仓库的 Issue 表单，贡献流程与开发约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。安装包可在 [Releases](https://github.com/942zxl/toolbox-android/releases/latest) 页面下载。
 
 ## 许可证
 
