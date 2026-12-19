@@ -14,6 +14,7 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 | 单位换算 | 长度、重量、温度、面积、体积、数据存储，6 类完全离线；记住上次的类别和单位 |
 | 计算器 | 表达式计算：四则运算、括号、小数、百分号、负号，实时出结果；科学函数 √、x²、x^y、sin/cos/tan、ln/log、π/e、n!，DEG/RAD 可切换并记住 |
 | 二维码 | 生成（输入文本/链接）与扫描（CameraX + ML Kit 离线识别），可复制结果或打开链接 |
+| 日月 | 日出日落、民用/航海/天文晨昏、月出月落、月相与此刻日月高度角/方位角；内置常见城市或手动经纬度，完全离线 |
 | 设置 | 主题：跟随系统 / 浅色 / 深色 |
 
 界面文案中文为默认语言，英文在 `values-en/`。
@@ -47,7 +48,8 @@ app/src/main/java/com/toolbox/app/
   tools/converter/                  单位换算：Screen / ViewModel / UnitConverter.kt
   tools/calculator/                 计算器：Screen / ViewModel / ExpressionEvaluator.kt
   tools/qrcode/                     二维码：Screen / ViewModel / QrEncoder.kt / QrScannerView.kt / QrResult.kt
-app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式求值、URL 判断）
+  tools/astronomy/                  日月：Screen / ViewModel / SunMoonCalculator.kt / BuiltinCities.kt
+app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式求值、URL 判断、日月计算）
 ```
 
 每个工具的约定：一个包内包含 `XxxScreen`（Compose UI）、`XxxViewModel`（StateFlow 状态）、纯 Kotlin 的逻辑文件（可单测，不依赖 Android 框架）。
@@ -88,3 +90,4 @@ GitHub Actions 会在 `main` 分支的 push 与 Pull Request 上运行 `testDebu
 
 - AndroidX / Jetpack Compose、ZXing core：Apache-2.0
 - ML Kit Barcode Scanning（bundled，设备端离线识别，App 不申请网络权限）：Google 闭源 SDK，按 Google 的条款使用
+- 日月计算为自行用 Kotlin 实现，算法思路参考 [mourner/suncalc](https://github.com/mourner/suncalc)（BSD-2-Clause）与 [kylecorry31/sol](https://github.com/kylecorry31/sol)（MIT），未引入其代码或依赖

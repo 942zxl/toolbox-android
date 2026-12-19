@@ -10,6 +10,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.toolbox.app.data.ThemeMode
 import com.toolbox.app.data.UserPreferences
+import com.toolbox.app.tools.astronomy.AstronomyRoute
+import com.toolbox.app.tools.astronomy.AstronomyScreen
 import com.toolbox.app.tools.calculator.CalculatorRoute
 import com.toolbox.app.tools.calculator.CalculatorScreen
 import com.toolbox.app.tools.converter.ConverterRoute
@@ -47,6 +49,7 @@ fun ToolboxApp() {
             composable<ConverterRoute> { ConverterScreen(onBack = back) }
             composable<CalculatorRoute> { CalculatorScreen(onBack = back) }
             composable<QrCodeRoute> { QrCodeScreen(onBack = back) }
+            composable<AstronomyRoute> { AstronomyScreen(onBack = back) }
         }
     }
 }

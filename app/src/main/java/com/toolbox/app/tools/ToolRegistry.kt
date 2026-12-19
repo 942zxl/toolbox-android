@@ -4,7 +4,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.WbTwilight
 import com.toolbox.app.R
+import com.toolbox.app.tools.astronomy.AstronomyRoute
 import com.toolbox.app.tools.calculator.CalculatorRoute
 import com.toolbox.app.tools.converter.ConverterRoute
 import com.toolbox.app.tools.qrcode.QrCodeRoute
@@ -31,6 +33,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_qrcode_desc,
             icon = Icons.Outlined.QrCode2,
             route = QrCodeRoute,
+        ),
+        ToolDescriptor(
+            id = "astronomy",
+            titleRes = R.string.tool_astronomy_title,
+            descriptionRes = R.string.tool_astronomy_desc,
+            icon = Icons.Outlined.WbTwilight,
+            route = AstronomyRoute,
         ),
     )
 }

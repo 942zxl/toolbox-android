@@ -18,6 +18,10 @@ object UserPreferences {
     private val CONVERTER_FROM = stringPreferencesKey("converter_from")
     private val CONVERTER_TO = stringPreferencesKey("converter_to")
     private val CALCULATOR_ANGLE_MODE = stringPreferencesKey("calculator_angle_mode")
+    private val ASTRONOMY_LOCATION_MODE = stringPreferencesKey("astronomy_location_mode")
+    private val ASTRONOMY_CITY_ID = stringPreferencesKey("astronomy_city_id")
+    private val ASTRONOMY_LATITUDE = stringPreferencesKey("astronomy_latitude")
+    private val ASTRONOMY_LONGITUDE = stringPreferencesKey("astronomy_longitude")
 
     fun themeMode(context: Context): Flow<ThemeMode> = context.dataStore.data.map { prefs ->
         ThemeMode.entries.firstOrNull { it.name == prefs[THEME_MODE] } ?: ThemeMode.SYSTEM
@@ -42,6 +46,32 @@ object UserPreferences {
         val from = prefs[CONVERTER_FROM] ?: return@map null
         val to = prefs[CONVERTER_TO] ?: return@map null
         ConverterSelection(category, from, to)
+    }
+
+    data class AstronomyLocation(
+        val manual: Boolean,
+        val cityId: String?,
+        val latitude: Double?,
+        val longitude: Double?,
+    )
+
+    fun astronomyLocation(context: Context): Flow<AstronomyLocation?> = context.dataStore.data.map { prefs ->
+        val manual = prefs[ASTRONOMY_LOCATION_MODE] == "manual"
+        AstronomyLocation(
+            manual = manual,
+            cityId = prefs[ASTRONOMY_CITY_ID],
+            latitude = prefs[ASTRONOMY_LATITUDE]?.toDoubleOrNull(),
+            longitude = prefs[ASTRONOMY_LONGITUDE]?.toDoubleOrNull(),
+        )
+    }
+
+    suspend fun setAstronomyLocation(context: Context, location: AstronomyLocation) {
+        context.dataStore.edit {
+            it[ASTRONOMY_LOCATION_MODE] = if (location.manual) "manual" else "city"
+            it[ASTRONOMY_CITY_ID] = location.cityId.orEmpty()
+            it[ASTRONOMY_LATITUDE] = location.latitude?.toString().orEmpty()
+            it[ASTRONOMY_LONGITUDE] = location.longitude?.toString().orEmpty()
+        }
     }
 
     suspend fun setConverterSelection(context: Context, selection: ConverterSelection) {
