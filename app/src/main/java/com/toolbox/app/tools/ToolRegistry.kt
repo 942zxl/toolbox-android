@@ -4,12 +4,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.WbTwilight
 import com.toolbox.app.R
 import com.toolbox.app.tools.astronomy.AstronomyRoute
 import com.toolbox.app.tools.calculator.CalculatorRoute
 import com.toolbox.app.tools.converter.ConverterRoute
 import com.toolbox.app.tools.qrcode.QrCodeRoute
+import com.toolbox.app.tools.timer.TimerRoute
 
 object ToolRegistry {
     val tools: List<ToolDescriptor> = listOf(
@@ -26,6 +28,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_calculator_desc,
             icon = Icons.Outlined.Calculate,
             route = CalculatorRoute,
+        ),
+        ToolDescriptor(
+            id = "timer",
+            titleRes = R.string.tool_timer_title,
+            descriptionRes = R.string.tool_timer_desc,
+            icon = Icons.Outlined.Timer,
+            route = TimerRoute,
         ),
         ToolDescriptor(
             id = "qrcode",
