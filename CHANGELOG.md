@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
+### Added
+
+- 新增「计时器」工具：秒表（暂停/继续、计次）与倒计时（1/3/5/10/15/30 分钟预设、自定义分/秒、运行中可 +1 分钟）
+- 倒计时结束用闹钟音频流循环响铃，静音/振动模式下也会响；离开 App 或进程被杀后回来按截止时间结算
+- 记住上次停留的页签与上次自定义时长；不新增任何权限
+
 ## [1.2.0] - 2026-12-19
 
 ### Added
@@ -42,6 +50,7 @@
 - 工具注册表架构与类型安全 Navigation Compose 路由
 - 单元测试与 GitHub Actions CI
 
-[Unreleased]: https://github.com/942zxl/toolbox-android/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/942zxl/toolbox-android/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/942zxl/toolbox-android/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/942zxl/toolbox-android/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/942zxl/toolbox-android/releases/tag/v1.1.0

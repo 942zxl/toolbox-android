@@ -2,9 +2,12 @@ package com.toolbox.app.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.toolbox.app.tools.calculator.AngleMode
+import com.toolbox.app.tools.timer.MINUTE_MS
+import com.toolbox.app.tools.timer.TimerTab
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -22,6 +25,9 @@ object UserPreferences {
     private val ASTRONOMY_CITY_ID = stringPreferencesKey("astronomy_city_id")
     private val ASTRONOMY_LATITUDE = stringPreferencesKey("astronomy_latitude")
     private val ASTRONOMY_LONGITUDE = stringPreferencesKey("astronomy_longitude")
+    private val TIMER_TAB = stringPreferencesKey("timer_tab")
+    private val TIMER_LAST_DURATION_MS = longPreferencesKey("timer_last_duration_ms")
+    private val TIMER_DEADLINE_MS = longPreferencesKey("timer_deadline_ms")
 
     fun themeMode(context: Context): Flow<ThemeMode> = context.dataStore.data.map { prefs ->
         ThemeMode.entries.firstOrNull { it.name == prefs[THEME_MODE] } ?: ThemeMode.SYSTEM
@@ -81,4 +87,38 @@ object UserPreferences {
             it[CONVERTER_TO] = selection.toUnitId
         }
     }
+
+    data class TimerPrefs(
+        val tab: String,
+        val lastDurationMs: Long,
+        val deadlineWallMs: Long?,
+    )
+
+    fun timerPrefs(context: Context): Flow<TimerPrefs> = context.dataStore.data.map { prefs ->
+        TimerPrefs(
+            tab = prefs[TIMER_TAB] ?: TimerTab.STOPWATCH.name,
+            lastDurationMs = prefs[TIMER_LAST_DURATION_MS] ?: DEFAULT_TIMER_DURATION_MS,
+            deadlineWallMs = prefs[TIMER_DEADLINE_MS],
+        )
+    }
+
+    suspend fun setTimerTab(context: Context, tab: TimerTab) {
+        context.dataStore.edit { it[TIMER_TAB] = tab.name }
+    }
+
+    suspend fun setTimerDuration(context: Context, durationMs: Long) {
+        context.dataStore.edit { it[TIMER_LAST_DURATION_MS] = durationMs.coerceAtLeast(0L) }
+    }
+
+    suspend fun setTimerDeadline(context: Context, deadlineWallMs: Long?) {
+        context.dataStore.edit {
+            if (deadlineWallMs == null) {
+                it.remove(TIMER_DEADLINE_MS)
+            } else {
+                it[TIMER_DEADLINE_MS] = deadlineWallMs
+            }
+        }
+    }
+
+    private const val DEFAULT_TIMER_DURATION_MS = 5 * MINUTE_MS
 }

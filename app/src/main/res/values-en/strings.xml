@@ -19,6 +19,8 @@
     <string name="tool_calculator_desc">Arithmetic and scientific expression calculator</string>
     <string name="tool_qrcode_title">QR code</string>
     <string name="tool_qrcode_desc">Generate and scan QR codes</string>
+    <string name="tool_timer_title">Timer</string>
+    <string name="tool_timer_desc">Stopwatch and countdown timer that rings even in silent mode</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">Length</string>
@@ -71,6 +73,24 @@
     <string name="calculator_backspace">Backspace</string>
     <string name="calculator_error_invalid">Invalid expression</string>
     <string name="calculator_error_divzero">Cannot divide by 0</string>
+
+    <!-- Timer -->
+    <string name="timer_tab_stopwatch">Stopwatch</string>
+    <string name="timer_tab_countdown">Timer</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Resume</string>
+    <string name="timer_reset">Reset</string>
+    <string name="timer_lap">Lap</string>
+    <string name="timer_lap_number">Lap %1$d</string>
+    <string name="timer_presets_label">Presets</string>
+    <string name="timer_preset_minutes">%1$d min</string>
+    <string name="timer_custom_label">Custom duration</string>
+    <string name="timer_minutes">Minutes</string>
+    <string name="timer_seconds">Seconds</string>
+    <string name="timer_add_one_minute">+1 min</string>
+    <string name="timer_finished">Time\'s up</string>
+    <string name="timer_stop_ringing">Stop ringing</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">Generate</string>

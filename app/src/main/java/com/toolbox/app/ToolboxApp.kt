@@ -18,6 +18,8 @@ import com.toolbox.app.tools.converter.ConverterRoute
 import com.toolbox.app.tools.converter.ConverterScreen
 import com.toolbox.app.tools.qrcode.QrCodeRoute
 import com.toolbox.app.tools.qrcode.QrCodeScreen
+import com.toolbox.app.tools.timer.TimerRoute
+import com.toolbox.app.tools.timer.TimerScreen
 import com.toolbox.app.ui.home.HomeRoute
 import com.toolbox.app.ui.home.HomeScreen
 import com.toolbox.app.ui.settings.SettingsRoute
@@ -48,6 +50,7 @@ fun ToolboxApp() {
             composable<SettingsRoute> { SettingsScreen(onBack = back) }
             composable<ConverterRoute> { ConverterScreen(onBack = back) }
             composable<CalculatorRoute> { CalculatorScreen(onBack = back) }
+            composable<TimerRoute> { TimerScreen(onBack = back) }
             composable<QrCodeRoute> { QrCodeScreen(onBack = back) }
             composable<AstronomyRoute> { AstronomyScreen(onBack = back) }
         }

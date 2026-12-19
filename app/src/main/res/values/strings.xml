@@ -19,6 +19,8 @@
     <string name="tool_calculator_desc">四则与科学函数表达式计算</string>
     <string name="tool_qrcode_title">二维码</string>
     <string name="tool_qrcode_desc">生成和扫描二维码</string>
+    <string name="tool_timer_title">计时器</string>
+    <string name="tool_timer_desc">秒表与倒计时计时器，静音也能响铃</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">长度</string>
@@ -71,6 +73,24 @@
     <string name="calculator_backspace">退格</string>
     <string name="calculator_error_invalid">表达式有误</string>
     <string name="calculator_error_divzero">不能除以 0</string>
+
+    <!-- Timer -->
+    <string name="timer_tab_stopwatch">秒表</string>
+    <string name="timer_tab_countdown">倒计时</string>
+    <string name="timer_start">开始</string>
+    <string name="timer_pause">暂停</string>
+    <string name="timer_resume">继续</string>
+    <string name="timer_reset">重置</string>
+    <string name="timer_lap">计次</string>
+    <string name="timer_lap_number">计次 %1$d</string>
+    <string name="timer_presets_label">快捷预设</string>
+    <string name="timer_preset_minutes">%1$d 分钟</string>
+    <string name="timer_custom_label">自定义时长</string>
+    <string name="timer_minutes">分钟</string>
+    <string name="timer_seconds">秒</string>
+    <string name="timer_add_one_minute">+1 分钟</string>
+    <string name="timer_finished">时间到</string>
+    <string name="timer_stop_ringing">停止响铃</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">生成</string>

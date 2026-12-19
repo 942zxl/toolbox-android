@@ -14,6 +14,7 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 |---|---|
 | 单位换算 | 长度、重量、温度、面积、体积、数据存储，6 类完全离线；记住上次的类别和单位 |
 | 计算器 | 表达式计算：四则运算、括号、小数、百分号、负号，实时出结果；科学函数 √、x²、x^y、sin/cos/tan、ln/log、π/e、n!，DEG/RAD 可切换并记住 |
+| 计时器 | 秒表（暂停/继续、计次）与倒计时（1/3/5/10/15/30 分钟预设与自定义分/秒，运行中可 +1 分钟）；结束用闹钟音频流响铃，静音/振动模式下也响，无需通知权限 |
 | 二维码 | 生成（输入文本/链接）与扫描（CameraX + ML Kit 离线识别），可复制结果或打开链接 |
 | 日月 | 日出日落、民用/航海/天文晨昏、月出月落、月相与此刻日月高度角/方位角；内置常见城市或手动经纬度，完全离线 |
 | 设置 | 主题：跟随系统 / 浅色 / 深色 |
@@ -22,9 +23,9 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 
 ## 截图
 
-| 首页 | 日月 | 二维码生成 | 扫码结果 |
-|---|---|---|---|
-| ![首页](docs/screenshots/home.png) | ![日月](docs/screenshots/astronomy.png) | ![二维码生成](docs/screenshots/qr-generated.png) | ![扫码结果](docs/screenshots/scan-result.png) |
+| 首页 | 计时器 | 日月 | 二维码生成 | 扫码结果 |
+|---|---|---|---|---|
+| ![首页](docs/screenshots/home.png) | ![计时器](docs/screenshots/timer.png) | ![日月](docs/screenshots/astronomy.png) | ![二维码生成](docs/screenshots/qr-generated.png) | ![扫码结果](docs/screenshots/scan-result.png) |
 
 截图来自真机（vivo V2361A，Android 16）。
 
@@ -48,9 +49,10 @@ app/src/main/java/com/toolbox/app/
   ui/settings/                      设置页（主题三选一）
   tools/converter/                  单位换算：Screen / ViewModel / UnitConverter.kt
   tools/calculator/                 计算器：Screen / ViewModel / ExpressionEvaluator.kt
+  tools/timer/                      计时器：Screen / ViewModel / TimerLogic.kt
   tools/qrcode/                     二维码：Screen / ViewModel / QrEncoder.kt / QrScannerView.kt / QrResult.kt
   tools/astronomy/                  日月：Screen / ViewModel / SunMoonCalculator.kt / BuiltinCities.kt
-app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式求值、URL 判断、日月计算）
+app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式求值、计时器、URL 判断、日月计算）
 ```
 
 每个工具的约定：一个包内包含 `XxxScreen`（Compose UI）、`XxxViewModel`（StateFlow 状态）、纯 Kotlin 的逻辑文件（可单测，不依赖 Android 框架）。
