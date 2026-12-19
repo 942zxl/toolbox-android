@@ -16,7 +16,7 @@
     <string name="tool_converter_title">单位换算</string>
     <string name="tool_converter_desc">长度、重量、温度、面积、体积、数据存储</string>
     <string name="tool_calculator_title">计算器</string>
-    <string name="tool_calculator_desc">四则运算表达式计算</string>
+    <string name="tool_calculator_desc">四则与科学函数表达式计算</string>
     <string name="tool_qrcode_title">二维码</string>
     <string name="tool_qrcode_desc">生成和扫描二维码</string>
 
@@ -67,6 +67,7 @@
 
     <!-- Calculator -->
     <string name="calculator_clear">清除</string>
+    <string name="calculator_scientific">科学</string>
     <string name="calculator_backspace">退格</string>
     <string name="calculator_error_invalid">表达式有误</string>
     <string name="calculator_error_divzero">不能除以 0</string>

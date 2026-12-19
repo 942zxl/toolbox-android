@@ -2,6 +2,7 @@ package com.toolbox.app.tools.calculator
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,12 +13,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,6 +36,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object CalculatorRoute
+
+private const val KEY_BACKSPACE = "⌫"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +57,11 @@ fun CalculatorScreen(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
+                    }
+                },
+                actions = {
+                    TextButton(onClick = viewModel::onToggleAngleMode) {
+                        Text(if (state.angleMode == AngleMode.DEG) "DEG" else "RAD")
                     }
                 },
             )
@@ -96,33 +106,131 @@ fun CalculatorScreen(
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                KeyButton(stringResource(R.string.calculator_clear), Modifier.weight(1f), outlined = true) {
-                    viewModel.onClear()
-                }
-                KeyButton("(", Modifier.weight(1f), outlined = true) { viewModel.onKey("(") }
-                KeyButton(")", Modifier.weight(1f), outlined = true) { viewModel.onKey(")") }
-                KeyButton("⌫", Modifier.weight(1f), outlined = true) { viewModel.onBackspace() }
-            }
-            Spacer(Modifier.height(8.dp))
-            listOf(
-                listOf("7", "8", "9", "÷"),
-                listOf("4", "5", "6", "×"),
-                listOf("1", "2", "3", "-"),
-                listOf("0", ".", "%", "+"),
-            ).forEach { row ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    row.forEach { label ->
-                        KeyButton(label, Modifier.weight(1f)) { viewModel.onKey(label) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FilterChip(
+                    selected = state.scientific,
+                    onClick = viewModel::onToggleScientific,
+                    label = { Text(stringResource(R.string.calculator_scientific)) },
+                )
+                if (state.scientific) {
+                    Spacer(Modifier.weight(1f))
+                    OutlinedButton(onClick = viewModel::onClear) {
+                        Text(stringResource(R.string.calculator_clear))
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+            }
+            Spacer(Modifier.height(8.dp))
+            if (state.scientific) {
+                ScientificKeypad(
+                    onKey = viewModel::onKey,
+                    onBackspace = viewModel::onBackspace,
+                )
+            } else {
+                BasicKeypad(
+                    onKey = viewModel::onKey,
+                    onBackspace = viewModel::onBackspace,
+                    onClear = viewModel::onClear,
+                )
             }
         }
     }
+}
+
+@Composable
+private fun BasicKeypad(
+    onKey: (String) -> Unit,
+    onBackspace: () -> Unit,
+    onClear: () -> Unit,
+) {
+    val clearLabel = stringResource(R.string.calculator_clear)
+    KeyRow(
+        labels = listOf(clearLabel, "(", ")", KEY_BACKSPACE),
+        compact = false,
+        outlined = { true },
+        onClick = { label ->
+            when (label) {
+                clearLabel -> onClear()
+                KEY_BACKSPACE -> onBackspace()
+                else -> onKey(label)
+            }
+        },
+    )
+    Spacer(Modifier.height(8.dp))
+    listOf(
+        listOf("7", "8", "9", "÷"),
+        listOf("4", "5", "6", "×"),
+        listOf("1", "2", "3", "-"),
+        listOf("0", ".", "%", "+"),
+    ).forEach { row ->
+        KeyRow(
+            labels = row,
+            compact = false,
+            outlined = { false },
+            onClick = onKey,
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun ScientificKeypad(
+    onKey: (String) -> Unit,
+    onBackspace: () -> Unit,
+) {
+    listOf(
+        listOf("sin", "cos", "tan", "ln", "log"),
+        listOf("√", "x²", "x^y", "π", "e"),
+        listOf("n!", "%", "(", ")", KEY_BACKSPACE),
+        listOf("7", "8", "9", "÷", "×"),
+        listOf("4", "5", "6", "-", "+"),
+        listOf("1", "2", "3", "0", "."),
+    ).forEach { row ->
+        KeyRow(
+            labels = row,
+            compact = true,
+            outlined = { it == KEY_BACKSPACE },
+            onClick = { label ->
+                if (label == KEY_BACKSPACE) onBackspace() else onKey(keyInput(label))
+            },
+        )
+        Spacer(Modifier.height(6.dp))
+    }
+}
+
+@Composable
+private fun KeyRow(
+    labels: List<String>,
+    compact: Boolean,
+    outlined: (String) -> Boolean,
+    onClick: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        labels.forEach { label ->
+            KeyButton(
+                label = label,
+                modifier = Modifier.weight(1f),
+                outlined = outlined(label),
+                compact = compact,
+            ) {
+                onClick(label)
+            }
+        }
+    }
+}
+
+private fun keyInput(label: String): String = when (label) {
+    "sin", "cos", "tan", "ln", "log" -> "$label("
+    "√" -> "√("
+    "x²" -> "^2"
+    "x^y" -> "^"
+    "n!" -> "!"
+    else -> label
 }
 
 @Composable
@@ -130,17 +238,27 @@ private fun KeyButton(
     label: String,
     modifier: Modifier = Modifier,
     outlined: Boolean = false,
+    compact: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val height = if (compact) 52.dp else 64.dp
+    val textStyle = if (compact || label.length > 2) {
+        MaterialTheme.typography.titleMedium
+    } else {
+        MaterialTheme.typography.titleLarge
+    }
+    val contentPadding = PaddingValues(horizontal = 4.dp)
     if (outlined) {
         OutlinedButton(
             onClick = onClick,
-            modifier = modifier.height(64.dp),
-        ) { Text(label, style = MaterialTheme.typography.titleLarge) }
+            modifier = modifier.height(height),
+            contentPadding = contentPadding,
+        ) { Text(label, style = textStyle, maxLines = 1) }
     } else {
         Button(
             onClick = onClick,
-            modifier = modifier.height(64.dp),
-        ) { Text(label, style = MaterialTheme.typography.titleLarge) }
+            modifier = modifier.height(height),
+            contentPadding = contentPadding,
+        ) { Text(label, style = textStyle, maxLines = 1) }
     }
 }

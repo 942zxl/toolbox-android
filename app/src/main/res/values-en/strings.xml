@@ -16,7 +16,7 @@
     <string name="tool_converter_title">Unit converter</string>
     <string name="tool_converter_desc">Length, weight, temperature, area, volume, data storage</string>
     <string name="tool_calculator_title">Calculator</string>
-    <string name="tool_calculator_desc">Arithmetic expression calculator</string>
+    <string name="tool_calculator_desc">Arithmetic and scientific expression calculator</string>
     <string name="tool_qrcode_title">QR code</string>
     <string name="tool_qrcode_desc">Generate and scan QR codes</string>
 
@@ -67,6 +67,7 @@
 
     <!-- Calculator -->
     <string name="calculator_clear">Clear</string>
+    <string name="calculator_scientific">Scientific</string>
     <string name="calculator_backspace">Backspace</string>
     <string name="calculator_error_invalid">Invalid expression</string>
     <string name="calculator_error_divzero">Cannot divide by 0</string>
