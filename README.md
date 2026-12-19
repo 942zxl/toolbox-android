@@ -1,5 +1,8 @@
 # 工具箱 (Toolbox)
 
+[![Android CI](https://github.com/942zxl/toolbox-android/actions/workflows/android.yml/badge.svg)](https://github.com/942zxl/toolbox-android/actions/workflows/android.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采用「工具注册表」架构：新增一个工具只需要新建一个包，并在注册表和路由里各加一行。
 
 设计上参考了 GitHub 上的开源工具箱项目（如 [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox)、[akash705/Toolbox-Android](https://github.com/akash705/Toolbox-Android)）：中小规模工具箱保持单 module、注册表驱动、类型安全 Navigation Compose 路由，不需要 DI 框架或多 module。
@@ -14,6 +17,14 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 | 设置 | 主题：跟随系统 / 浅色 / 深色 |
 
 界面文案中文为默认语言，英文在 `values-en/`。
+
+## 截图
+
+| 首页 | 二维码生成 | 扫码结果 |
+|---|---|---|
+| ![首页](docs/screenshots/home.png) | ![二维码生成](docs/screenshots/qr-generated.png) | ![扫码结果](docs/screenshots/scan-result.png) |
+
+截图来自真机（vivo V2361A，Android 16）。
 
 ## 技术栈
 
@@ -66,3 +77,14 @@ app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式�
 ```
 
 > 注意：如果项目所在路径包含单引号（如 `C:\Users\x'f\...`），Gradle 9 的测试 worker 会因 classpath 解析失败报 `ClassNotFoundException: ...GradleWorkerMain` 或找不到测试类。规避方法：把 `GRADLE_USER_HOME` 和构建输出目录指到不含单引号的路径（例如用 init 脚本把 `layout.buildDirectory` 设为 `D:/toolbox-build/<project>`），再运行测试；`assembleDebug` 不受影响。
+
+GitHub Actions 会在 `main` 分支的 push 与 Pull Request 上运行 `testDebugUnitTest` 和 `assembleDebug`（见 `.github/workflows/android.yml`）。
+
+## 许可证
+
+本项目以 [Apache License 2.0](LICENSE) 开源。
+
+第三方组件：
+
+- AndroidX / Jetpack Compose、ZXing core：Apache-2.0
+- ML Kit Barcode Scanning（bundled，设备端离线识别，App 不申请网络权限）：Google 闭源 SDK，按 Google 的条款使用
