@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Unit tests and debug build
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ASSET="toolbox-${TAG}-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$ASSET"
+          gh release create "$TAG" "$ASSET" \
+            --title "$TAG" \
+            --notes "$(cat <<'EOF'
+## 更新内容
+
+- 计算器新增科学函数：√、x²、x^y、sin/cos/tan、ln/log、π/e、n!
+- 新增「科学」键盘切换（5 列），基础键盘保持不变
+- 三角函数支持 DEG / RAD 切换并记住上次选择
+- 标准运算优先级（幂右结合、阶乘高于乘除），非法输入显示「表达式有误」
+
+## 说明
+
+- 完全离线，仅申请 CAMERA 权限（二维码扫描）
+- 附件为 debug 签名 APK，可直接安装体验
+- 单元测试与 debug 构建由 GitHub Actions 自动执行
+EOF
+)"
