@@ -157,6 +157,15 @@
     <string name="astronomy_moon_position">Moon now</string>
     <string name="astronomy_altitude">Altitude</string>
     <string name="astronomy_azimuth">Azimuth</string>
+    <string name="astronomy_direction_n">N</string>
+    <string name="astronomy_direction_ne">NE</string>
+    <string name="astronomy_direction_e">E</string>
+    <string name="astronomy_direction_se">SE</string>
+    <string name="astronomy_direction_s">S</string>
+    <string name="astronomy_direction_sw">SW</string>
+    <string name="astronomy_direction_w">W</string>
+    <string name="astronomy_direction_nw">NW</string>
+    <string name="astronomy_direction_format">%1$s %2$d°</string>
     <string name="astronomy_duration_format">%1$d h %2$d min</string>
     <string name="astronomy_phase_new_moon">New moon</string>
     <string name="astronomy_phase_waxing_crescent">Waxing crescent</string>

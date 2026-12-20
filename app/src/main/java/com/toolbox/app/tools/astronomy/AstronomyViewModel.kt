@@ -31,6 +31,10 @@ data class AstronomyUiState(
     val moon: MoonDay,
     val sunPosition: CelestialPosition,
     val moonPosition: CelestialPosition,
+    val sunriseAzimuth: Double?,
+    val sunsetAzimuth: Double?,
+    val moonriseAzimuth: Double?,
+    val moonsetAzimuth: Double?,
 )
 
 class AstronomyViewModel(application: Application) : AndroidViewModel(application) {
@@ -199,6 +203,8 @@ class AstronomyViewModel(application: Application) : AndroidViewModel(applicatio
     ): AstronomyUiState {
         val zone = if (mode == LocationMode.CITY) city.zone else ZoneId.systemDefault()
         val now = Instant.now()
+        val sun = SunMoonCalculator.sunDay(date, latitude, longitude, zone)
+        val moon = SunMoonCalculator.moonDay(date, latitude, longitude, zone)
         return AstronomyUiState(
             date = date,
             locationMode = mode,
@@ -210,10 +216,22 @@ class AstronomyViewModel(application: Application) : AndroidViewModel(applicatio
             latitude = latitude,
             longitude = longitude,
             zone = zone,
-            sun = SunMoonCalculator.sunDay(date, latitude, longitude, zone),
-            moon = SunMoonCalculator.moonDay(date, latitude, longitude, zone),
+            sun = sun,
+            moon = moon,
             sunPosition = SunMoonCalculator.sunPosition(now, latitude, longitude),
             moonPosition = SunMoonCalculator.moonPosition(now, latitude, longitude),
+            sunriseAzimuth = sun.sunrise?.let {
+                SunMoonCalculator.sunPosition(it, latitude, longitude).azimuthDegrees
+            },
+            sunsetAzimuth = sun.sunset?.let {
+                SunMoonCalculator.sunPosition(it, latitude, longitude).azimuthDegrees
+            },
+            moonriseAzimuth = moon.moonrise?.let {
+                SunMoonCalculator.moonPosition(it, latitude, longitude).azimuthDegrees
+            },
+            moonsetAzimuth = moon.moonset?.let {
+                SunMoonCalculator.moonPosition(it, latitude, longitude).azimuthDegrees
+            },
         )
     }
 

@@ -157,6 +157,15 @@
     <string name="astronomy_moon_position">此刻月亮</string>
     <string name="astronomy_altitude">高度角</string>
     <string name="astronomy_azimuth">方位角</string>
+    <string name="astronomy_direction_n">北</string>
+    <string name="astronomy_direction_ne">东北</string>
+    <string name="astronomy_direction_e">东</string>
+    <string name="astronomy_direction_se">东南</string>
+    <string name="astronomy_direction_s">南</string>
+    <string name="astronomy_direction_sw">西南</string>
+    <string name="astronomy_direction_w">西</string>
+    <string name="astronomy_direction_nw">西北</string>
+    <string name="astronomy_direction_format">%1$s %2$d°</string>
     <string name="astronomy_duration_format">%1$d 小时 %2$d 分</string>
     <string name="astronomy_phase_new_moon">新月</string>
     <string name="astronomy_phase_waxing_crescent">娥眉月</string>

@@ -316,11 +316,11 @@ private fun SunCard(state: AstronomyUiState) {
             }
             ResultRow(
                 stringResource(R.string.astronomy_sunrise),
-                formatInstant(sun.sunrise, zone, timeFormatter),
+                formatInstantWithDirection(sun.sunrise, state.sunriseAzimuth, zone, timeFormatter),
             )
             ResultRow(
                 stringResource(R.string.astronomy_sunset),
-                formatInstant(sun.sunset, zone, timeFormatter),
+                formatInstantWithDirection(sun.sunset, state.sunsetAzimuth, zone, timeFormatter),
             )
             ResultRow(
                 stringResource(R.string.astronomy_solar_noon),
@@ -375,11 +375,11 @@ private fun MoonCard(state: AstronomyUiState) {
             )
             ResultRow(
                 stringResource(R.string.astronomy_moonrise),
-                formatInstant(moon.moonrise, zone, timeFormatter),
+                formatInstantWithDirection(moon.moonrise, state.moonriseAzimuth, zone, timeFormatter),
             )
             ResultRow(
                 stringResource(R.string.astronomy_moonset),
-                formatInstant(moon.moonset, zone, timeFormatter),
+                formatInstantWithDirection(moon.moonset, state.moonsetAzimuth, zone, timeFormatter),
             )
             if (moon.alwaysUp) {
                 Text(
@@ -428,7 +428,7 @@ private fun PositionCard(
             )
             ResultRow(
                 stringResource(R.string.astronomy_azimuth),
-                String.format(Locale.getDefault(), "%.0f°", position.azimuthDegrees),
+                formatDirection(position.azimuthDegrees),
             )
         }
     }
@@ -461,6 +461,37 @@ private fun formatInstant(
     formatter: DateTimeFormatter,
 ): String = instant?.atZone(zone)?.format(formatter)
     ?: stringResource(R.string.astronomy_no_event)
+
+@Composable
+private fun formatInstantWithDirection(
+    instant: Instant?,
+    azimuth: Double?,
+    zone: ZoneId,
+    formatter: DateTimeFormatter,
+): String {
+    val time = formatInstant(instant, zone, formatter)
+    if (instant == null || azimuth == null) return time
+    return "$time · ${formatDirection(azimuth)}"
+}
+
+@Composable
+private fun formatDirection(azimuthDegrees: Double): String {
+    val name = stringResource(directionNameRes(compassDirection(azimuthDegrees)))
+    val degrees = (Math.round(azimuthDegrees).toInt() % 360 + 360) % 360
+    return stringResource(R.string.astronomy_direction_format, name, degrees)
+}
+
+@StringRes
+private fun directionNameRes(direction: CompassDirection): Int = when (direction) {
+    CompassDirection.N -> R.string.astronomy_direction_n
+    CompassDirection.NE -> R.string.astronomy_direction_ne
+    CompassDirection.E -> R.string.astronomy_direction_e
+    CompassDirection.SE -> R.string.astronomy_direction_se
+    CompassDirection.S -> R.string.astronomy_direction_s
+    CompassDirection.SW -> R.string.astronomy_direction_sw
+    CompassDirection.W -> R.string.astronomy_direction_w
+    CompassDirection.NW -> R.string.astronomy_direction_nw
+}
 
 @Composable
 private fun formatDayLength(seconds: Long?): String {
