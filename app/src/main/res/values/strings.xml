@@ -21,6 +21,8 @@
     <string name="tool_qrcode_desc">生成和扫描二维码</string>
     <string name="tool_timer_title">计时器</string>
     <string name="tool_timer_desc">秒表与多倒计时计时器，静音也能响铃</string>
+    <string name="tool_alarm_title">闹钟</string>
+    <string name="tool_alarm_desc">一次性、重复与指定日期闹钟，静音也能响铃</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">长度</string>
@@ -96,6 +98,44 @@
     <string name="timer_label">标签（可选）</string>
     <string name="timer_empty">还没有计时器，点右下角 + 新建</string>
     <string name="timer_delete">删除</string>
+
+    <!-- Alarm -->
+    <string name="alarm_add">新建闹钟</string>
+    <string name="alarm_edit">编辑闹钟</string>
+    <string name="alarm_save">保存</string>
+    <string name="alarm_cancel">取消</string>
+    <string name="alarm_confirm">确定</string>
+    <string name="alarm_delete">删除</string>
+    <string name="alarm_label">标签（可选）</string>
+    <string name="alarm_mode_once">仅一次</string>
+    <string name="alarm_mode_repeat">重复</string>
+    <string name="alarm_mode_date">指定日期</string>
+    <string name="alarm_once_summary">仅一次</string>
+    <string name="alarm_date_summary">%1$s（仅一次）</string>
+    <string name="alarm_days_every_day">每天</string>
+    <string name="alarm_day_mon">一</string>
+    <string name="alarm_day_tue">二</string>
+    <string name="alarm_day_wed">三</string>
+    <string name="alarm_day_thu">四</string>
+    <string name="alarm_day_fri">五</string>
+    <string name="alarm_day_sat">六</string>
+    <string name="alarm_day_sun">日</string>
+    <string name="alarm_ringtone">铃声</string>
+    <string name="alarm_ringtone_default">默认铃声</string>
+    <string name="alarm_ringtone_custom">自定义铃声</string>
+    <string name="alarm_skip_next">跳过下一次</string>
+    <string name="alarm_skip_next_hint">已跳过下一次</string>
+    <string name="alarm_empty">还没有闹钟，点右下角 + 新建</string>
+    <string name="alarm_perm_notifications">需要通知权限才能在后台响铃提醒</string>
+    <string name="alarm_perm_exact">开启「闹钟和提醒」权限才能准时响铃</string>
+    <string name="alarm_perm_fullscreen">允许全屏通知才能在锁屏时弹出响铃页面</string>
+    <string name="alarm_grant">去开启</string>
+    <string name="alarm_snooze">贪睡 10 分钟</string>
+    <string name="alarm_dismiss">关闭</string>
+    <string name="alarm_ringing_title">闹钟响铃中</string>
+    <string name="alarm_ringing_text">点按通知可关闭或贪睡</string>
+    <string name="alarm_channel_name">闹钟响铃</string>
+    <string name="alarm_channel_desc">闹钟到点时的响铃通知</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">生成</string>

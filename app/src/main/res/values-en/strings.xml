@@ -21,6 +21,8 @@
     <string name="tool_qrcode_desc">Generate and scan QR codes</string>
     <string name="tool_timer_title">Timer</string>
     <string name="tool_timer_desc">Stopwatch and multiple countdown timers that ring even in silent mode</string>
+    <string name="tool_alarm_title">Alarm</string>
+    <string name="tool_alarm_desc">One-time, repeating and date-specific alarms that ring even in silent mode</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">Length</string>
@@ -96,6 +98,44 @@
     <string name="timer_label">Label (optional)</string>
     <string name="timer_empty">No timers yet. Tap + to create one</string>
     <string name="timer_delete">Delete</string>
+
+    <!-- Alarm -->
+    <string name="alarm_add">New alarm</string>
+    <string name="alarm_edit">Edit alarm</string>
+    <string name="alarm_save">Save</string>
+    <string name="alarm_cancel">Cancel</string>
+    <string name="alarm_confirm">OK</string>
+    <string name="alarm_delete">Delete</string>
+    <string name="alarm_label">Label (optional)</string>
+    <string name="alarm_mode_once">Once</string>
+    <string name="alarm_mode_repeat">Repeat</string>
+    <string name="alarm_mode_date">Date</string>
+    <string name="alarm_once_summary">Once</string>
+    <string name="alarm_date_summary">%1$s (once)</string>
+    <string name="alarm_days_every_day">Every day</string>
+    <string name="alarm_day_mon">Mon</string>
+    <string name="alarm_day_tue">Tue</string>
+    <string name="alarm_day_wed">Wed</string>
+    <string name="alarm_day_thu">Thu</string>
+    <string name="alarm_day_fri">Fri</string>
+    <string name="alarm_day_sat">Sat</string>
+    <string name="alarm_day_sun">Sun</string>
+    <string name="alarm_ringtone">Ringtone</string>
+    <string name="alarm_ringtone_default">Default ringtone</string>
+    <string name="alarm_ringtone_custom">Custom ringtone</string>
+    <string name="alarm_skip_next">Skip next</string>
+    <string name="alarm_skip_next_hint">Next occurrence skipped</string>
+    <string name="alarm_empty">No alarms yet, tap + to create one</string>
+    <string name="alarm_perm_notifications">Allow notifications so alarms can ring in the background</string>
+    <string name="alarm_perm_exact">Allow Alarms &amp; reminders for exact alarm timing</string>
+    <string name="alarm_perm_fullscreen">Allow full-screen notifications to show the alarm screen over the lock screen</string>
+    <string name="alarm_grant">Allow</string>
+    <string name="alarm_snooze">Snooze 10 min</string>
+    <string name="alarm_dismiss">Dismiss</string>
+    <string name="alarm_ringing_title">Alarm ringing</string>
+    <string name="alarm_ringing_text">Tap the notification to dismiss or snooze</string>
+    <string name="alarm_channel_name">Alarm ringing</string>
+    <string name="alarm_channel_desc">Notification shown when an alarm rings</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">Generate</string>

@@ -15,6 +15,7 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 | 单位换算 | 长度、重量、温度、面积、体积、数据存储，6 类完全离线；记住上次的类别和单位 |
 | 计算器 | 表达式计算：四则运算、括号、小数、百分号、负号，实时出结果；科学函数 √、x²、x^y、sin/cos/tan、ln/log、π/e、n!，DEG/RAD 可切换并记住 |
 | 计时器 | 秒表（暂停/继续、计次）与多倒计时：可新建多个带标签的倒计时并行运行，各自开始/暂停、重置、删除、运行中 +1 分钟，长按拖动排序；结束用闹钟音频流响铃，静音/振动模式下也响，无需通知权限 |
+| 闹钟 | 多个闹钟，支持仅一次、每周重复、指定日期；重复闹钟可跳过下一次；响铃用闹钟音频流并振动，静音/振动模式下也响，锁屏全屏弹出响铃页，通知栏可关闭或贪睡 10 分钟，5 分钟无人处理自动停止；重启、改时间/时区后自动重排；可选系统闹钟铃声 |
 | 二维码 | 生成（输入文本/链接）与扫描（CameraX + ML Kit 离线识别），可复制结果或打开链接 |
 | 日月 | 日出日落、民用/航海/天文晨昏、月出月落、月相与此刻日月高度角/方位角，并显示日出/日落/月出/月落方向（八方位 + 方位角）；内置常见城市或手动经纬度，完全离线 |
 | 设置 | 主题：跟随系统 / 浅色 / 深色 |
@@ -35,7 +36,7 @@ Android 原生万能工具箱，Kotlin + Jetpack Compose（Material 3）。采�
 - Navigation Compose（`@Serializable` 类型安全路由）
 - Jetpack DataStore（仅存少量偏好：主题模式、单位换算上次选择）
 - CameraX + ML Kit Barcode Scanning（bundled 离线版）负责扫码；ZXing core（Apache-2.0）负责生成二维码
-- 权限：仅 `CAMERA`（声明为非必需硬件特性）；无 `INTERNET` 权限
+- 权限：`CAMERA`，以及闹钟所需的本地权限（`POST_NOTIFICATIONS`、`SCHEDULE_EXACT_ALARM`、`USE_FULL_SCREEN_INTENT`、`RECEIVE_BOOT_COMPLETED`、`VIBRATE`、`WAKE_LOCK`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_MEDIA_PLAYBACK`）；无 `INTERNET` 权限
 
 ## 项目结构
 
@@ -50,6 +51,7 @@ app/src/main/java/com/toolbox/app/
   tools/converter/                  单位换算：Screen / ViewModel / UnitConverter.kt
   tools/calculator/                 计算器：Screen / ViewModel / ExpressionEvaluator.kt
   tools/timer/                      计时器：Screen / ViewModel / TimerLogic.kt
+  tools/alarm/                      闹钟：Screen / ViewModel / AlarmLogic.kt / AlarmScheduler.kt / AlarmReceiver.kt / AlarmService.kt / AlarmRingActivity.kt
   tools/qrcode/                     二维码：Screen / ViewModel / QrEncoder.kt / QrScannerView.kt / QrResult.kt
   tools/astronomy/                  日月：Screen / ViewModel / SunMoonCalculator.kt / BuiltinCities.kt
 app/src/test/java/com/toolbox/app/  纯逻辑单元测试（换算、表达式求值、计时器、URL 判断、日月计算）
@@ -98,3 +100,4 @@ GitHub Actions 会在 `main` 分支的 push 与 Pull Request 上运行 `testDebu
 - AndroidX / Jetpack Compose、ZXing core：Apache-2.0
 - ML Kit Barcode Scanning（bundled，设备端离线识别，App 不申请网络权限）：Google 闭源 SDK，按 Google 的条款使用
 - 日月计算为自行用 Kotlin 实现，算法思路参考 [mourner/suncalc](https://github.com/mourner/suncalc)（BSD-2-Clause）与 [kylecorry31/sol](https://github.com/kylecorry31/sol)（MIT），未引入其代码或依赖
+- 闹钟的 AlarmManager / 通知 / 响铃架构参考 AOSP [DeskClock](https://github.com/aosp-mirror/platform_packages_apps_deskclock)（Apache-2.0）；[Fossify Clock](https://github.com/FossifyOrg/Clock) 与 [SimpleMobileTools/Simple-Clock](https://github.com/SimpleMobileTools/Simple-Clock)（GPL-3.0）仅作为需求与行为参考，未复制其代码

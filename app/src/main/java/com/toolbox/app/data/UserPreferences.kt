@@ -5,6 +5,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.toolbox.app.tools.alarm.Alarm
+import com.toolbox.app.tools.alarm.decodeAlarms
+import com.toolbox.app.tools.alarm.encodeAlarms
 import com.toolbox.app.tools.calculator.AngleMode
 import com.toolbox.app.tools.timer.CountdownState
 import com.toolbox.app.tools.timer.CountdownTimer
@@ -33,6 +36,7 @@ object UserPreferences {
     private val TIMER_LAST_DURATION_MS = longPreferencesKey("timer_last_duration_ms")
     private val TIMER_DEADLINE_MS = longPreferencesKey("timer_deadline_ms")
     private val TIMER_LIST_JSON = stringPreferencesKey("timer_list_json")
+    private val ALARM_LIST_JSON = stringPreferencesKey("alarm_list_json")
 
     fun themeMode(context: Context): Flow<ThemeMode> = context.dataStore.data.map { prefs ->
         ThemeMode.entries.firstOrNull { it.name == prefs[THEME_MODE] } ?: ThemeMode.SYSTEM
@@ -138,4 +142,12 @@ object UserPreferences {
     }
 
     private const val DEFAULT_TIMER_DURATION_MS = 5 * MINUTE_MS
+
+    fun alarms(context: Context): Flow<List<Alarm>> = context.dataStore.data.map { prefs ->
+        decodeAlarms(prefs[ALARM_LIST_JSON])
+    }
+
+    suspend fun setAlarms(context: Context, alarms: List<Alarm>) {
+        context.dataStore.edit { it[ALARM_LIST_JSON] = encodeAlarms(alarms) }
+    }
 }

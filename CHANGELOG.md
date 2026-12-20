@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-20
+
+### Added
+
+- 新增「闹钟」工具：多个闹钟，支持仅一次、每周重复、指定日期；重复闹钟可「跳过下一次」；响铃用闹钟音频流并振动（静音/振动模式下也响），锁屏全屏弹出响铃页，通知栏可关闭或贪睡 10 分钟，响铃 5 分钟无人处理自动停止；重启、改时间/时区后自动重排；可选系统闹钟铃声；按需引导通知、精确闹钟、全屏通知权限，未授予精确闹钟权限时降级为不精确调度
+- 闹钟用 `setAlarmClock` 调度（与 AOSP DeskClock 一致）并在响铃时持有 `WakeLock`，避免被会冻结缓存进程的厂商系统（如 vivo）跳过
+- 需求来源：[FossifyOrg/Clock #13](https://github.com/FossifyOrg/Clock/issues/13)、[#75](https://github.com/FossifyOrg/Clock/issues/75)、[#42](https://github.com/FossifyOrg/Clock/issues/42)、[#262](https://github.com/FossifyOrg/Clock/issues/262)、[SimpleMobileTools/Simple-Clock #36](https://github.com/SimpleMobileTools/Simple-Clock/issues/36)、[#58](https://github.com/SimpleMobileTools/Simple-Clock/issues/58)、[#38](https://github.com/SimpleMobileTools/Simple-Clock/issues/38)、[#127](https://github.com/SimpleMobileTools/Simple-Clock/issues/127)（同类开源时钟 App 中 👍/❤️ 最高的未实现需求簇：一次性/指定日期/跳过下一次闹钟）
+
 ## [1.5.0] - 2026-12-20
 
 ### Added

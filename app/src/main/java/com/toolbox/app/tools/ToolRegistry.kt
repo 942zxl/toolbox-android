@@ -1,12 +1,14 @@
 package com.toolbox.app.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.WbTwilight
 import com.toolbox.app.R
+import com.toolbox.app.tools.alarm.AlarmRoute
 import com.toolbox.app.tools.astronomy.AstronomyRoute
 import com.toolbox.app.tools.calculator.CalculatorRoute
 import com.toolbox.app.tools.converter.ConverterRoute
@@ -35,6 +37,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_timer_desc,
             icon = Icons.Outlined.Timer,
             route = TimerRoute,
+        ),
+        ToolDescriptor(
+            id = "alarm",
+            titleRes = R.string.tool_alarm_title,
+            descriptionRes = R.string.tool_alarm_desc,
+            icon = Icons.Outlined.Alarm,
+            route = AlarmRoute,
         ),
         ToolDescriptor(
             id = "qrcode",
