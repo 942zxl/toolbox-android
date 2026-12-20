@@ -20,7 +20,7 @@
     <string name="tool_qrcode_title">二维码</string>
     <string name="tool_qrcode_desc">生成和扫描二维码</string>
     <string name="tool_timer_title">计时器</string>
-    <string name="tool_timer_desc">秒表与倒计时计时器，静音也能响铃</string>
+    <string name="tool_timer_desc">秒表与多倒计时计时器，静音也能响铃</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">长度</string>
@@ -91,6 +91,11 @@
     <string name="timer_add_one_minute">+1 分钟</string>
     <string name="timer_finished">时间到</string>
     <string name="timer_stop_ringing">停止响铃</string>
+    <string name="timer_add">新建计时器</string>
+    <string name="timer_cancel">取消</string>
+    <string name="timer_label">标签（可选）</string>
+    <string name="timer_empty">还没有计时器，点右下角 + 新建</string>
+    <string name="timer_delete">删除</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">生成</string>

@@ -20,7 +20,7 @@
     <string name="tool_qrcode_title">QR code</string>
     <string name="tool_qrcode_desc">Generate and scan QR codes</string>
     <string name="tool_timer_title">Timer</string>
-    <string name="tool_timer_desc">Stopwatch and countdown timer that rings even in silent mode</string>
+    <string name="tool_timer_desc">Stopwatch and multiple countdown timers that ring even in silent mode</string>
 
     <!-- Unit converter -->
     <string name="converter_cat_length">Length</string>
@@ -91,6 +91,11 @@
     <string name="timer_add_one_minute">+1 min</string>
     <string name="timer_finished">Time\'s up</string>
     <string name="timer_stop_ringing">Stop ringing</string>
+    <string name="timer_add">New timer</string>
+    <string name="timer_cancel">Cancel</string>
+    <string name="timer_label">Label (optional)</string>
+    <string name="timer_empty">No timers yet. Tap + to create one</string>
+    <string name="timer_delete">Delete</string>
 
     <!-- QR code -->
     <string name="qrcode_mode_generate">Generate</string>

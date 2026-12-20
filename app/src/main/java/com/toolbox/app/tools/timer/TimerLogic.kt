@@ -1,5 +1,8 @@
 package com.toolbox.app.tools.timer
 
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.util.Locale
 
 const val SECOND_MS = 1_000L
@@ -148,4 +151,117 @@ fun parseDuration(minutesText: String, secondsText: String): Long {
 fun splitDuration(durationMs: Long): Pair<Long, Long> {
     val safe = durationMs.coerceAtLeast(0L)
     return (safe / MINUTE_MS) to ((safe % MINUTE_MS) / SECOND_MS)
+}
+
+data class CountdownTimer(
+    val id: Long,
+    val label: String,
+    val state: CountdownState,
+)
+
+data class SettleResult(
+    val timers: List<CountdownTimer>,
+    val finishedAny: Boolean,
+)
+
+fun addTimer(
+    timers: List<CountdownTimer>,
+    durationMs: Long,
+    label: String,
+    nowWallMs: Long,
+): List<CountdownTimer> {
+    if (durationMs <= 0L) return timers
+    val nextId = (timers.maxOfOrNull { it.id } ?: 0L) + 1L
+    val state = CountdownState(selectedDurationMs = durationMs, remainingMs = durationMs).start(nowWallMs)
+    return timers + CountdownTimer(id = nextId, label = label.trim(), state = state)
+}
+
+fun toggleTimer(timers: List<CountdownTimer>, id: Long, nowWallMs: Long): List<CountdownTimer> =
+    timers.map { timer ->
+        if (timer.id != id) return@map timer
+        val next = when (timer.state.status) {
+            CountdownStatus.RUNNING -> timer.state.pause(nowWallMs)
+            else -> timer.state.start(nowWallMs)
+        }
+        timer.copy(state = next)
+    }
+
+fun resetTimer(timers: List<CountdownTimer>, id: Long): List<CountdownTimer> =
+    timers.map { timer ->
+        if (timer.id == id) timer.copy(state = timer.state.reset()) else timer
+    }
+
+fun addOneMinuteToTimer(timers: List<CountdownTimer>, id: Long): List<CountdownTimer> =
+    timers.map { timer ->
+        if (timer.id == id) timer.copy(state = timer.state.addOneMinute()) else timer
+    }
+
+fun deleteTimer(timers: List<CountdownTimer>, id: Long): List<CountdownTimer> =
+    timers.filterNot { it.id == id }
+
+fun moveTimer(timers: List<CountdownTimer>, fromIndex: Int, toIndex: Int): List<CountdownTimer> {
+    if (fromIndex !in timers.indices || toIndex !in timers.indices || fromIndex == toIndex) return timers
+    val mutable = timers.toMutableList()
+    val moved = mutable.removeAt(fromIndex)
+    mutable.add(toIndex, moved)
+    return mutable
+}
+
+fun settleDueTimers(timers: List<CountdownTimer>, nowWallMs: Long): SettleResult {
+    var finishedAny = false
+    val settled = timers.map { timer ->
+        val next = timer.state.finishIfDue(nowWallMs)
+        if (timer.state.status == CountdownStatus.RUNNING && next.status == CountdownStatus.FINISHED) {
+            finishedAny = true
+        }
+        if (next == timer.state) timer else timer.copy(state = next)
+    }
+    return SettleResult(settled, finishedAny)
+}
+
+@Serializable
+private data class PersistedTimer(
+    val id: Long,
+    val label: String,
+    val selectedDurationMs: Long,
+    val remainingMs: Long,
+    val deadlineWallMs: Long?,
+    val status: String,
+)
+
+private val timerJson = Json { ignoreUnknownKeys = true }
+
+fun encodeTimers(timers: List<CountdownTimer>): String = timerJson.encodeToString(
+    timers.map { timer ->
+        PersistedTimer(
+            id = timer.id,
+            label = timer.label,
+            selectedDurationMs = timer.state.selectedDurationMs,
+            remainingMs = timer.state.remainingMs,
+            deadlineWallMs = timer.state.deadlineWallMs,
+            status = timer.state.status.name,
+        )
+    },
+)
+
+fun decodeTimers(json: String?): List<CountdownTimer> {
+    if (json.isNullOrBlank()) return emptyList()
+    return try {
+        timerJson.decodeFromString<List<PersistedTimer>>(json).mapNotNull { persisted ->
+            val status = CountdownStatus.entries.firstOrNull { it.name == persisted.status }
+                ?: return@mapNotNull null
+            CountdownTimer(
+                id = persisted.id,
+                label = persisted.label,
+                state = CountdownState(
+                    selectedDurationMs = persisted.selectedDurationMs,
+                    remainingMs = persisted.remainingMs,
+                    deadlineWallMs = persisted.deadlineWallMs,
+                    status = status,
+                ),
+            )
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
 }

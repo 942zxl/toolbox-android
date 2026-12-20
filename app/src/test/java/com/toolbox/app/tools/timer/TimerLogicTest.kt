@@ -218,4 +218,129 @@ class TimerLogicTest {
     fun presetMinutes() {
         assertEquals(listOf(1, 3, 5, 10, 15, 30), PRESET_MINUTES)
     }
+
+    // --- Multiple countdown timers ---
+
+    @Test
+    fun addTimerStartsImmediatelyWithNextId() {
+        val first = addTimer(emptyList(), 60_000L, "  pasta ", 1_000L)
+        assertEquals(1, first.size)
+        assertEquals(1L, first[0].id)
+        assertEquals("pasta", first[0].label)
+        assertEquals(CountdownStatus.RUNNING, first[0].state.status)
+        assertEquals(60_000L, first[0].state.selectedDurationMs)
+
+        val second = addTimer(first, 120_000L, "", 2_000L)
+        assertEquals(listOf(1L, 2L), second.map { it.id })
+        assertEquals("", second[1].label)
+    }
+
+    @Test
+    fun addTimerIgnoresNonPositiveDuration() {
+        assertEquals(emptyList<CountdownTimer>(), addTimer(emptyList(), 0L, "x", 1_000L))
+        assertEquals(emptyList<CountdownTimer>(), addTimer(emptyList(), -5L, "x", 1_000L))
+    }
+
+    @Test
+    fun timersCountDownIndependently() {
+        val timers = addTimer(addTimer(emptyList(), 60_000L, "a", 0L), 120_000L, "b", 0L)
+        val settled = settleDueTimers(timers, 60_000L)
+        assertTrue(settled.finishedAny)
+        assertEquals(CountdownStatus.FINISHED, settled.timers[0].state.status)
+        assertEquals(CountdownStatus.RUNNING, settled.timers[1].state.status)
+        assertEquals(60_000L, settled.timers[1].state.remainingMsAt(60_000L))
+    }
+
+    @Test
+    fun simultaneousFinishRingsOnlyOnce() {
+        val timers = addTimer(addTimer(emptyList(), 60_000L, "a", 0L), 60_000L, "b", 0L)
+        val settled = settleDueTimers(timers, 60_000L)
+        assertTrue(settled.finishedAny)
+        assertTrue(settled.timers.all { it.state.status == CountdownStatus.FINISHED })
+
+        val again = settleDueTimers(settled.timers, 70_000L)
+        assertFalse(again.finishedAny)
+        assertEquals(settled.timers, again.timers)
+    }
+
+    @Test
+    fun settleMarksExpiredTimersWhileAway() {
+        val timers = addTimer(emptyList(), 60_000L, "a", 0L)
+        val settled = settleDueTimers(timers, 999_000L)
+        assertTrue(settled.finishedAny)
+        assertEquals(CountdownStatus.FINISHED, settled.timers[0].state.status)
+        assertEquals(0L, settled.timers[0].state.remainingMsAt(999_000L))
+    }
+
+    @Test
+    fun toggleTimerPausesAndResumes() {
+        val timers = addTimer(emptyList(), 60_000L, "a", 0L)
+        val paused = toggleTimer(timers, 1L, 10_000L)
+        assertEquals(CountdownStatus.PAUSED, paused[0].state.status)
+        assertEquals(50_000L, paused[0].state.remainingMs)
+
+        val resumed = toggleTimer(paused, 1L, 20_000L)
+        assertEquals(CountdownStatus.RUNNING, resumed[0].state.status)
+        assertEquals(70_000L, resumed[0].state.deadlineWallMs)
+    }
+
+    @Test
+    fun toggleTimerRestartsFinishedTimer() {
+        val finished = settleDueTimers(addTimer(emptyList(), 10_000L, "a", 0L), 10_000L).timers
+        val restarted = toggleTimer(finished, 1L, 20_000L)
+        assertEquals(CountdownStatus.RUNNING, restarted[0].state.status)
+        assertEquals(30_000L, restarted[0].state.deadlineWallMs)
+    }
+
+    @Test
+    fun resetTimerRestoresSelectedDuration() {
+        val timers = addTimer(emptyList(), 60_000L, "a", 0L)
+        val paused = toggleTimer(timers, 1L, 10_000L)
+        val reset = resetTimer(paused, 1L)
+        assertEquals(CountdownStatus.IDLE, reset[0].state.status)
+        assertEquals(60_000L, reset[0].state.remainingMs)
+        assertEquals(60_000L, reset[0].state.selectedDurationMs)
+    }
+
+    @Test
+    fun addOneMinuteOnlyAffectsTargetTimer() {
+        val timers = addTimer(addTimer(emptyList(), 60_000L, "a", 0L), 60_000L, "b", 0L)
+        val extended = addOneMinuteToTimer(timers, 2L)
+        assertEquals(60_000L, extended[0].state.deadlineWallMs)
+        assertEquals(120_000L, extended[1].state.deadlineWallMs)
+    }
+
+    @Test
+    fun deleteTimerRemovesOnlyTarget() {
+        val timers = addTimer(addTimer(emptyList(), 60_000L, "a", 0L), 60_000L, "b", 0L)
+        val remaining = deleteTimer(timers, 1L)
+        assertEquals(listOf(2L), remaining.map { it.id })
+        assertEquals(timers, deleteTimer(timers, 99L))
+    }
+
+    @Test
+    fun moveTimerReordersList() {
+        val timers = addTimer(addTimer(addTimer(emptyList(), 1_000L, "a", 0L), 1_000L, "b", 0L), 1_000L, "c", 0L)
+        assertEquals(listOf("b", "c", "a"), moveTimer(timers, 0, 2).map { it.label })
+        assertEquals(listOf("c", "a", "b"), moveTimer(timers, 2, 0).map { it.label })
+        assertEquals(listOf("a", "b", "c"), moveTimer(timers, 1, 1).map { it.label })
+        assertEquals(timers, moveTimer(timers, -1, 2))
+        assertEquals(timers, moveTimer(timers, 0, 3))
+    }
+
+    @Test
+    fun encodeDecodeRoundTripPreservesState() {
+        val timers = addTimer(addTimer(emptyList(), 60_000L, "pasta", 0L), 300_000L, "", 0L)
+            .let { toggleTimer(it, 2L, 30_000L) }
+        val decoded = decodeTimers(encodeTimers(timers))
+        assertEquals(timers, decoded)
+    }
+
+    @Test
+    fun decodeHandlesMissingOrInvalidJson() {
+        assertEquals(emptyList<CountdownTimer>(), decodeTimers(null))
+        assertEquals(emptyList<CountdownTimer>(), decodeTimers(""))
+        assertEquals(emptyList<CountdownTimer>(), decodeTimers("not json"))
+        assertEquals(emptyList<CountdownTimer>(), decodeTimers("[{\"id\":1,\"status\":\"BOGUS\"}]"))
+    }
 }

@@ -6,8 +6,12 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.toolbox.app.tools.calculator.AngleMode
+import com.toolbox.app.tools.timer.CountdownState
+import com.toolbox.app.tools.timer.CountdownTimer
 import com.toolbox.app.tools.timer.MINUTE_MS
 import com.toolbox.app.tools.timer.TimerTab
+import com.toolbox.app.tools.timer.decodeTimers
+import com.toolbox.app.tools.timer.encodeTimers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -28,6 +32,7 @@ object UserPreferences {
     private val TIMER_TAB = stringPreferencesKey("timer_tab")
     private val TIMER_LAST_DURATION_MS = longPreferencesKey("timer_last_duration_ms")
     private val TIMER_DEADLINE_MS = longPreferencesKey("timer_deadline_ms")
+    private val TIMER_LIST_JSON = stringPreferencesKey("timer_list_json")
 
     fun themeMode(context: Context): Flow<ThemeMode> = context.dataStore.data.map { prefs ->
         ThemeMode.entries.firstOrNull { it.name == prefs[THEME_MODE] } ?: ThemeMode.SYSTEM
@@ -91,14 +96,29 @@ object UserPreferences {
     data class TimerPrefs(
         val tab: String,
         val lastDurationMs: Long,
-        val deadlineWallMs: Long?,
+        val timers: List<CountdownTimer>,
     )
 
     fun timerPrefs(context: Context): Flow<TimerPrefs> = context.dataStore.data.map { prefs ->
+        val lastDurationMs = prefs[TIMER_LAST_DURATION_MS] ?: DEFAULT_TIMER_DURATION_MS
+        val timersJson = prefs[TIMER_LIST_JSON]
+        val timers = if (timersJson != null) {
+            decodeTimers(timersJson)
+        } else {
+            prefs[TIMER_DEADLINE_MS]?.let { deadline ->
+                listOf(
+                    CountdownTimer(
+                        id = 1L,
+                        label = "",
+                        state = CountdownState.running(lastDurationMs, deadline),
+                    ),
+                )
+            } ?: emptyList()
+        }
         TimerPrefs(
             tab = prefs[TIMER_TAB] ?: TimerTab.STOPWATCH.name,
-            lastDurationMs = prefs[TIMER_LAST_DURATION_MS] ?: DEFAULT_TIMER_DURATION_MS,
-            deadlineWallMs = prefs[TIMER_DEADLINE_MS],
+            lastDurationMs = lastDurationMs,
+            timers = timers,
         )
     }
 
@@ -110,13 +130,10 @@ object UserPreferences {
         context.dataStore.edit { it[TIMER_LAST_DURATION_MS] = durationMs.coerceAtLeast(0L) }
     }
 
-    suspend fun setTimerDeadline(context: Context, deadlineWallMs: Long?) {
+    suspend fun setTimers(context: Context, timers: List<CountdownTimer>) {
         context.dataStore.edit {
-            if (deadlineWallMs == null) {
-                it.remove(TIMER_DEADLINE_MS)
-            } else {
-                it[TIMER_DEADLINE_MS] = deadlineWallMs
-            }
+            it[TIMER_LIST_JSON] = encodeTimers(timers)
+            it.remove(TIMER_DEADLINE_MS)
         }
     }
 

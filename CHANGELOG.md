@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
+### Added
+
+- 计时器支持多个倒计时并行：倒计时页改为计时器列表，右下角 + 新建（预设 1/3/5/10/15/30 分钟或自定义分/秒，可选标签），创建后立即开始
+- 每个计时器可单独开始/暂停、重置、+1 分钟、删除；长按拖动调整顺序
+- 多个到点共用一套响铃，同时到点只响一次；到点项保持「时间到」直到重置或删除；离开或进程被杀期间到期的，回来按截止时间结算
+- 计时器列表与状态用 JSON 持久化；旧版单个进行中的倒计时自动迁移为第一个计时器
+- 需求来源：[SimpleMobileTools/Simple-Clock #28](https://github.com/SimpleMobileTools/Simple-Clock/issues/28)（同类开源工具 App 中 👍 最高的未实现需求）
+
+### Changed
+
+- 移除原单倒计时界面的「快捷预设 / 自定义时长」行内输入，改为新建弹窗内选择
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
@@ -50,7 +64,8 @@
 - 工具注册表架构与类型安全 Navigation Compose 路由
 - 单元测试与 GitHub Actions CI
 
-[Unreleased]: https://github.com/942zxl/toolbox-android/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/942zxl/toolbox-android/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/942zxl/toolbox-android/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/942zxl/toolbox-android/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/942zxl/toolbox-android/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/942zxl/toolbox-android/releases/tag/v1.1.0

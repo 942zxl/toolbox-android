@@ -24,15 +24,15 @@ private const val TAG = "TimerViewModel"
 private const val TICK_MS = 33L
 private const val BEEP_DURATION_MS = 900
 private const val BEEP_INTERVAL_MS = 1_200L
+private const val DEFAULT_DURATION_MS = 5 * MINUTE_MS
 
 data class TimerUiState(
     val tab: TimerTab = TimerTab.STOPWATCH,
     val stopwatch: StopwatchState = StopwatchState(),
     val stopwatchElapsedMs: Long = 0L,
-    val countdown: CountdownState = CountdownState(),
-    val countdownRemainingMs: Long = CountdownState().remainingMs,
-    val customMinutes: String = "5",
-    val customSeconds: String = "0",
+    val timers: List<CountdownTimer> = emptyList(),
+    val remainingByTimerId: Map<Long, Long> = emptyMap(),
+    val defaultDurationMs: Long = DEFAULT_DURATION_MS,
     val ringing: Boolean = false,
 )
 
@@ -48,20 +48,12 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val prefs = UserPreferences.timerPrefs(application).first()
             val tab = TimerTab.entries.firstOrNull { it.name == prefs.tab } ?: TimerTab.STOPWATCH
-            val duration = prefs.lastDurationMs
-            val (minutes, seconds) = splitDuration(duration)
-            val deadline = prefs.deadlineWallMs
-            val countdown = if (deadline != null) {
-                CountdownState.running(duration, deadline)
-            } else {
-                CountdownState(selectedDurationMs = duration, remainingMs = duration)
-            }
             _state.value = _state.value.copy(
                 tab = tab,
-                countdown = countdown,
-                customMinutes = minutes.toString(),
-                customSeconds = seconds.toString(),
-            )
+                timers = prefs.timers,
+                defaultDurationMs = prefs.lastDurationMs,
+            ).withRemaining(System.currentTimeMillis())
+            UserPreferences.setTimers(application, prefs.timers)
             tick()
             while (isActive) {
                 delay(TICK_MS)
@@ -74,20 +66,21 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         val nowElapsed = SystemClock.elapsedRealtime()
         val nowWall = System.currentTimeMillis()
         val current = _state.value
-        val nextCountdown = current.countdown.finishIfDue(nowWall)
-        val justFinished = current.countdown.status == CountdownStatus.RUNNING &&
-            nextCountdown.status == CountdownStatus.FINISHED
+        val settled = settleDueTimers(current.timers, nowWall)
         val next = current.copy(
             stopwatchElapsedMs = current.stopwatch.elapsedMs(nowElapsed),
-            countdown = nextCountdown,
-            countdownRemainingMs = nextCountdown.remainingMsAt(nowWall),
-        )
+            timers = settled.timers,
+        ).withRemaining(nowWall)
         if (next != current) _state.value = next
-        if (justFinished) {
-            viewModelScope.launch { UserPreferences.setTimerDeadline(getApplication(), null) }
+        if (settled.finishedAny) {
+            viewModelScope.launch { UserPreferences.setTimers(getApplication(), settled.timers) }
             startRinging()
         }
     }
+
+    private fun TimerUiState.withRemaining(nowWallMs: Long): TimerUiState = copy(
+        remainingByTimerId = timers.associate { it.id to it.state.remainingMsAt(nowWallMs) },
+    )
 
     fun onSelectTab(tab: TimerTab) {
         if (_state.value.tab == tab) return
@@ -123,98 +116,55 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         _state.value = _state.value.copy(stopwatch = StopwatchState(), stopwatchElapsedMs = 0L)
     }
 
-    fun onSelectPreset(minutes: Int) {
-        applyDuration(minutes * MINUTE_MS)
-    }
-
-    private fun applyDuration(durationMs: Long) {
-        val current = _state.value
-        if (current.countdown.status == CountdownStatus.RUNNING) return
-        val countdown = current.countdown.selectDuration(durationMs)
-        val (minutes, seconds) = splitDuration(durationMs)
-        _state.value = current.copy(
-            countdown = countdown,
-            countdownRemainingMs = countdown.remainingMs,
-            customMinutes = minutes.toString(),
-            customSeconds = seconds.toString(),
-        )
+    fun onAddTimer(durationMs: Long, label: String) {
+        if (durationMs <= 0L) return
+        val now = System.currentTimeMillis()
+        val timers = addTimer(_state.value.timers, durationMs, label, now)
+        updateTimers(timers, now)
+        _state.value = _state.value.copy(defaultDurationMs = durationMs)
         viewModelScope.launch { UserPreferences.setTimerDuration(getApplication(), durationMs) }
     }
 
-    fun onCustomMinutesChange(value: String) {
-        val filtered = value.filter { it.isDigit() }.take(4)
-        _state.value = _state.value.copy(customMinutes = filtered)
-        applyCustomDuration(filtered, _state.value.customSeconds)
-    }
-
-    fun onCustomSecondsChange(value: String) {
-        val filtered = value.filter { it.isDigit() }.take(4)
-        _state.value = _state.value.copy(customSeconds = filtered)
-        applyCustomDuration(_state.value.customMinutes, filtered)
-    }
-
-    private fun applyCustomDuration(minutesText: String, secondsText: String) {
-        val current = _state.value
-        if (current.countdown.status == CountdownStatus.RUNNING) return
-        val durationMs = parseDuration(minutesText, secondsText)
-        val countdown = current.countdown.selectDuration(durationMs)
-        _state.value = _state.value.copy(
-            countdown = countdown,
-            countdownRemainingMs = countdown.remainingMs,
-        )
-        if (durationMs > 0L) {
-            viewModelScope.launch { UserPreferences.setTimerDuration(getApplication(), durationMs) }
-        }
-    }
-
-    fun onToggleCountdown() {
+    fun onToggleTimer(id: Long) {
         val now = System.currentTimeMillis()
-        val current = _state.value
-        val wasFinished = current.countdown.status == CountdownStatus.FINISHED
-        val countdown = when (current.countdown.status) {
-            CountdownStatus.RUNNING -> current.countdown.pause(now)
-            else -> current.countdown.start(now)
-        }
-        if (wasFinished && countdown.status == CountdownStatus.RUNNING) stopRinging()
-        _state.value = current.copy(
-            countdown = countdown,
-            countdownRemainingMs = countdown.remainingMsAt(now),
-        )
-        if (countdown.status == CountdownStatus.RUNNING) {
-            viewModelScope.launch {
-                UserPreferences.setTimerDeadline(getApplication(), countdown.deadlineWallMs)
-            }
-        } else {
-            viewModelScope.launch { UserPreferences.setTimerDeadline(getApplication(), null) }
-            if (countdown.status == CountdownStatus.FINISHED) startRinging()
-        }
+        val timers = toggleTimer(_state.value.timers, id, now)
+        updateTimers(timers, now)
+        val toggled = timers.firstOrNull { it.id == id }
+        if (toggled?.state?.status == CountdownStatus.FINISHED) startRinging()
     }
 
-    fun onResetCountdown() {
-        stopRinging()
-        val current = _state.value
-        val countdown = current.countdown.reset()
-        _state.value = current.copy(
-            countdown = countdown,
-            countdownRemainingMs = countdown.remainingMs,
-        )
-        viewModelScope.launch { UserPreferences.setTimerDeadline(getApplication(), null) }
-    }
-
-    fun onAddMinute() {
+    fun onResetTimer(id: Long) {
         val now = System.currentTimeMillis()
-        val current = _state.value
-        val countdown = current.countdown.addOneMinute()
-        if (countdown == current.countdown) return
-        _state.value = current.copy(
-            countdown = countdown,
-            countdownRemainingMs = countdown.remainingMsAt(now),
-        )
-        if (countdown.status == CountdownStatus.RUNNING) {
-            viewModelScope.launch {
-                UserPreferences.setTimerDeadline(getApplication(), countdown.deadlineWallMs)
-            }
-        }
+        val timers = resetTimer(_state.value.timers, id)
+        updateTimers(timers, now)
+        stopRingingIfNothingFinished(timers)
+    }
+
+    fun onAddMinute(id: Long) {
+        val now = System.currentTimeMillis()
+        val timers = addOneMinuteToTimer(_state.value.timers, id)
+        if (timers != _state.value.timers) updateTimers(timers, now)
+    }
+
+    fun onDeleteTimer(id: Long) {
+        val now = System.currentTimeMillis()
+        val timers = deleteTimer(_state.value.timers, id)
+        updateTimers(timers, now)
+        stopRingingIfNothingFinished(timers)
+    }
+
+    fun onMoveTimer(fromIndex: Int, toIndex: Int) {
+        val timers = moveTimer(_state.value.timers, fromIndex, toIndex)
+        if (timers != _state.value.timers) updateTimers(timers)
+    }
+
+    private fun updateTimers(timers: List<CountdownTimer>, nowWallMs: Long = System.currentTimeMillis()) {
+        _state.value = _state.value.copy(timers = timers).withRemaining(nowWallMs)
+        viewModelScope.launch { UserPreferences.setTimers(getApplication(), timers) }
+    }
+
+    private fun stopRingingIfNothingFinished(timers: List<CountdownTimer>) {
+        if (timers.none { it.state.status == CountdownStatus.FINISHED }) stopRinging()
     }
 
     fun onStopRinging() {
